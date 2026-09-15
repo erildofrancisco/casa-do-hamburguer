@@ -3,7 +3,7 @@ import { Product } from "../components/Product";
 import type { ProductType } from "../types/Product";
 
 export function Home() {
-  const [category, setCategory] = useState("Hambuguers");
+  const [category, setCategory] = useState("Hamburguers");
   const [products, setProducts] = useState<ProductType[]>([]);
 
   const handleChangeCategory = (newCategory: string) => {
