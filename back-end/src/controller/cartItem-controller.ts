@@ -49,7 +49,7 @@ export const createCartItem = async (request: Request, response: Response) => {
         },
       });
     } else {
-      //o connect do prisma verifica se o produto e o user existem tambem,
+      //o connect do prisma verifica se o produto e o user existem também,
       //antes mesmo de salvar.
       cartItem = await prisma.cartItem.create({
         data: {
