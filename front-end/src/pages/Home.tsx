@@ -57,7 +57,7 @@ export function Home() {
           className={getCategoryClass("Hamburguers")}
           onClick={() => handleChangeCategory("Hamburguers")}
         >
-          Hamburguer
+          Hamburguers
         </div>
         <div
           className={getCategoryClass("Bebidas")}
@@ -73,7 +73,7 @@ export function Home() {
         </div>
       </div>
 
-      <p className="mt-2 mb-2 font-bold text-[#F2DAAC] uppercase">{category}</p>
+      <p className="mt-2 mb-2 font-bold text-[#F2DAAC] uppercase" />
       <div className="flex flex-col gap-2 md:gap-3">
         {filteredProduct.map((product) => (
           <Product
@@ -88,7 +88,7 @@ export function Home() {
           />
         ))}
         {filteredProduct.length === 0 && (
-          <p className="text-white">Não há produto para essa categoria</p>
+          <p className="text-white">Nenhum produto encontrado.</p>
         )}
       </div>
     </div>
