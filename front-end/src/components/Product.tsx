@@ -3,6 +3,7 @@ import type { ProductProps } from "../types/Product";
 import { formatterPrice } from "../utils/formatter";
 import { useContext } from "react";
 import { UserContext } from "../contexts/UserContext";
+import { CartItemContext } from "../contexts/CartItemsContext";
 
 export function Product({
   id,
@@ -14,6 +15,7 @@ export function Product({
   setProducts,
 }: ProductProps) {
   const { user } = useContext(UserContext);
+  const { setCartItems } = useContext(CartItemContext);
 
   const handleDeletProduct = async (id: string) => {
     try {
@@ -40,10 +42,44 @@ export function Product({
     try {
       const response = await fetch("http://localhost:3333/products");
       const data = await response.json();
-      
       setProducts(data);
     } catch (error) {
       console.log(error);
+      return;
+    }
+  };
+
+  const getCartItems = async () => {
+    try {
+      const response = await fetch("http://localhost:3333/cartItems", {
+        credentials: "include",
+      });
+      if (!response.ok) {
+        console.log("Erro ao realizar a requisicao");
+        return;
+      }
+      const data = await response.json();
+      setCartItems(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleNewCartItem = async () => {
+    try {
+      const response = await fetch('http://localhost:3333/cartItems', {
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({productId: id}),
+        method: "POST",
+        credentials: "include",
+      });
+      if (!response.ok) {
+        console.log("Erro ao adicionar item ao carrinho");
+        return;
+      }
+      getCartItems()
+    } catch (error) {
+      console.error(error);
       return;
     }
   };
@@ -75,7 +111,9 @@ export function Product({
           </p>
           <div className="flex items-center justify-end gap-2">
             <p className="text-sm text-[#F2DAAC]">{formatterPrice(price)}</p>
-            <ShoppingCart size={18} className="text-white cursor-pointer" />
+            <ShoppingCart size={18} className="text-white cursor-pointer"
+            onClick={() => handleNewCartItem()}
+            />
           </div>
         </div>
       </div>

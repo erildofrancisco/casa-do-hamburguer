@@ -7,9 +7,25 @@ import { CartItemContext } from "../contexts/CartItemsContext";
 
 export function Header() {
   const { user, setUser } = useContext(UserContext);
-  const { cartItems } = useContext(CartItemContext);
+  const { cartItems, setCartItems } = useContext(CartItemContext);
   const [showCart, setShowCart] = useState<boolean>(false);
   const location = useLocation();
+
+  const getCartItems = async () => {
+    try {
+      const response = await fetch("http://localhost:3333/cartItems", {
+        credentials: "include",
+      });
+      if (!response.ok) {
+        console.log("Erro ao realizar a requisicao");
+        return;
+      }
+      const data = await response.json();
+      setCartItems(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const handleAuthUser = async () => {
     try {
@@ -47,6 +63,7 @@ export function Header() {
   //handleAuthUser() - se eu chamar a funcao assim ela vai ficar em loop infinito, e por isso que preciso usar o useEffect
   useEffect(() => {
     handleAuthUser();
+    getCartItems()
   }, []);
 
   const getNavItemClass = (path: string) => {
@@ -57,6 +74,11 @@ export function Header() {
     }
     return baseClass;
   };
+
+  let cartQuantity = 0
+  for (let i = 0; i < cartItems.length; i++) {
+    cartQuantity = cartItems[i].quantity;
+  }
 
   return (
     <div className="bg-[#161410]">
@@ -87,7 +109,7 @@ export function Header() {
             <div className="relative cursor-pointer">
               <ShoppingCart size={18} onClick={() => setShowCart(!showCart)} />
               <p className="absolute -top-4 -right-4 flex h-5 w-5 items-center justify-center rounded-full bg-[#F2DAAC] text-[#161410]">
-                {cartItems.length}
+                {cartQuantity}
               </p>
             </div>
             <div className="flex items-center gap-2">

@@ -48,6 +48,7 @@ export const Cart = ({ setShowCart, showCart }: cartProps) => {
             price={item.product.price}
             img={item.product.img}
             id={item.product.id}
+            quantity={item.quantity}
           />
         ))}
       </div>

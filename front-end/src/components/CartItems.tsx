@@ -6,9 +6,10 @@ type cartItemsProps = {
   price: number;
   img: string;
   id: string;
+  quantity: number
 };
 
-export const CartItems = ({ name, price, img, id }: cartItemsProps) => {
+export const CartItems = ({ name, price, img, id, quantity }: cartItemsProps) => {
   const deleteItem = async () => {
     try {
       const response = await fetch(`http://localhost:3333/cartItems/${id}`, {
@@ -40,7 +41,7 @@ export const CartItems = ({ name, price, img, id }: cartItemsProps) => {
             size={25}
             className="cursor-pointer rounded-md bg-[#C92A0E] p-1 text-white"
           />
-          <p className="font-black">1</p>
+          <p className="font-black">{quantity}</p>
           <ChevronRight
             size={25}
             className="cursor-pointer rounded-md bg-[#C92A0E] p-1 text-white"
