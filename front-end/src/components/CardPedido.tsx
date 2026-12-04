@@ -21,12 +21,12 @@ export function CardPedido({
     <div className="rounded-md bg-[#F2DAAC] p-2 text-[#32343E]">
       <div className="flex justify-between">
         <p>#{id}</p>
-        <select name="" id="" className="font-bold">
-          <option value="" defaultChecked disabled>
+        <select name="" id="" className="font-bold" defaultValue="Pendente">
+          <option value="Pendente" disabled>
             Pendente
           </option>
-          <option value="">Retirado</option>
-          <option value="">Cancelado</option>
+          <option value="Retirado">Retirado</option>
+          <option value="Cancelado">Cancelado</option>
         </select>
       </div>
 
