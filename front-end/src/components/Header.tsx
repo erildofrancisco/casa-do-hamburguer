@@ -77,7 +77,7 @@ export function Header() {
 
   let cartQuantity = 0
   for (let i = 0; i < cartItems.length; i++) {
-    cartQuantity = cartItems[i].quantity;
+    cartQuantity += cartItems[i].quantity;
   }
 
   return (
