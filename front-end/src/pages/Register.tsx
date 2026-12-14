@@ -15,7 +15,7 @@ export function Register() {
     e.preventDefault();
     try {
       if (!email || !password || !name || !bi) {
-        setError("Todas as informacoes sao obrigatorias!");
+        setError("Todas as informações são obrigatórias!");
         return;
       }
       if (password !== confirmPassword) {
@@ -32,7 +32,7 @@ export function Register() {
           setError("E-mail já cadastrado!");
           break;
         case 400:
-          setError("Todas as informações são obrigatorias!");
+          setError("Todas as informações são obrigatórias!");
           break;
         case 201:
           setName("");
@@ -97,7 +97,7 @@ export function Register() {
         <div className="mt-3 flex w-full flex-col gap-2">
           <Button title="Criar conta" type="submit" />
           <Link to="/login" className="w-full">
-            <Button title="Ja tenho uma conta" variant="outline" />
+            <Button title="Já tenho uma conta" variant="outline" />
           </Link>
         </div>
       </div>

@@ -15,7 +15,7 @@ export function Login() {
     e.preventDefault();
     try {
       if (!email || !password) {
-        setError("E-mail e Senha são obrigatorios");
+        setError("E-mail e Senha são obrigatórios");
         return;
       }
       const response = await fetch("http://localhost:3333/login", {
@@ -25,11 +25,11 @@ export function Login() {
         credentials: "include",
       });
       if (response.status === 404) {
-        setError("E-mail ou senha incorretos");
+        setError("E-mail ou Senha incorretos");
         return;
       }
       if (response.status === 400) {
-        setError("E-mail e Senha são obrigatorios");
+        setError("E-mail e Senha são obrigatórios");
         return;
       }
       if (response.status === 401) {
