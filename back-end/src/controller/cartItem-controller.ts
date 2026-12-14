@@ -16,7 +16,12 @@ export const getCartItems = async (request: Request, response: Response) => {
       response.status(404).json({ message: "Nenhum produto encontrado" });
       return;
     }
-    response.json(cartItems);
+    response.json(
+      cartItems.map(({ product, ...cartItem }) => ({
+        ...cartItem,
+        product: { ...product, img: product.image },
+      })),
+    );
   } catch (error) {
     response.status(500).json({ message: "Erro no servidor" });
     return;

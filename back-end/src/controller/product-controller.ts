@@ -9,7 +9,9 @@ export const getProducts = async (request: Request, response: Response) => {
       //response.json([]);
       return;
     }
-    response.json(products);
+    response.json(
+      products.map(({ image, ...product }) => ({ ...product, img: image })),
+    );
   } catch (error) {
     response.status(500).json({ message: "Erro no servidor" });
     return;
