@@ -16,7 +16,7 @@ export const Cart = ({ setShowCart, showCart }: cartProps) => {
   const getCartItems = async () => {
     try {
       const response = await fetch("http://localhost:3333/cartItems", {
-        credentials: "include",
+        credentials: "include",//para que o backend tenha acesso aos cookies da requisicao
       });
       if (!response.ok) {
         console.log("Erro ao realizar a requisicao");
