@@ -90,7 +90,7 @@ export function Product({
         <img
           src={img}
           alt=""
-          className="h-20.75 w-25 md:h-41.5 md:w-50"
+          className="h-20.75 w-25 md:h-41.5 md:w-50 shrink-0"
         />
         <div className="flex w-full flex-col">
           <div className="flex items-center justify-between">
